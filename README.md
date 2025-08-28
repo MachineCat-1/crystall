@@ -1,61 +1,101 @@
-<<<<<<< HEAD
-# Crystall – Phase Prediction from Crystallographic Data
+# Crystallography Phase Prediction Project
 
-This repository contains a small pipeline for building datasets from the Crystallography Open Database (COD) and training models to predict crystallographic phases from two complementary views: structure factor magnitudes (reciprocal space) and electron density histograms (real space). A hybrid model combines both.
+## Overview
 
-## Project layout
-Core scripts are numbered in execution order. The `crystallography_data` directory stores downloaded CIFs and a SQLite database. The `results` directory collects trained models, CSV summaries and plots.
+This project implements machine learning models for crystallographic phase prediction in non-centrosymmetric structures. It includes data processing, model training, and performance evaluation components.
 
-## Prerequisites
-Python 3.10+ is recommended. Install dependencies with `pip install -r requirements.txt`. CUDA is optional; the scripts will use GPU automatically if available.
+## Features
 
-## Workflow
-1) Run `01_data_pipeline.py` to search COD for non‑centrosymmetric structures, download CIF files, extract structure factors and electron density histograms, and populate `crystallography_data/crystal_structures.db`.
+- **Data Pipeline**: Extract crystallographic data from COD database
+- **Multiple Models**: Structure factor, electron density, and hybrid models
+- **Performance Analysis**: Cross-validation and model comparison
+- **Results Visualization**: Training curves and error distributions
 
-2) Train the structure‑factor model with `02_structure_factor_model.py`. This script performs 5‑fold cross‑validation, saves fold models under `results/models/` and writes CSV summaries and loss/phase‑error plots under `results/csv/` and `results/plots/`.
+## Project Structure
 
-3) Train the electron‑density model with `03_electron_density_model.py`. It predicts a phase statistic from density histograms and includes ablations (constant baseline and shuffled histograms). Outputs are saved under `results/` similarly.
+```
+crystall/
+│
+├── 01_data_pipeline.py                  # Data collection (optional)
+├── 02_structure_factor_model.py         # Structure factor model
+├── 03_electron_density_model.py         # Electron density model
+├── 04_electron_density_knee_enhanced.py # Enhanced electron density knee model
+├── 05_hybrid_model.py                   # Hybrid model
+├── requirements.txt                     # Dependencies
+├── README.md                            # Project documentation
+└── results/                             # Results (CSV, plots, models)
+```
 
-4) Train the knee‑enhanced electron‑density variant with `04_electron_density_knee_enhanced.py`. A knee filter is applied to histograms using `kneed` to emphasize informative regions. The script repeats training and ablations and saves consolidated figures and tables.
+## Installation
 
-5) Train the hybrid model with `05_hybrid_model.py`. It fuses features from structure factors and density histograms to predict the target phase statistic, with the same 5‑fold setup and outputs.
+```bash
+pip install -r requirements.txt
+```
 
-## Data sources
-The pipeline queries the Crystallography Open Database (COD) and downloads CIF files via HTTPS. Respect COD usage policies.
+## Usage
 
-## Reproducibility notes
-K‑fold splits use a fixed random seed. Exact results may vary due to library versions, GPU nondeterminism and dataset updates from COD.
+### Quick Start
+
+The project includes pre-populated data. Run these scripts in order:
+
+```bash
+python 02_structure_factor_model.py
+python 03_electron_density_model.py
+python 04_electron_density_knee_enhanced.py
+python 05_hybrid_model.py
+```
+
+### Data Collection (Optional)
+
+If you need to regenerate the database:
+
+```bash
+python 01_data_pipeline.py
+```
+## Technical Details
+
+### Models
+- **Structure Factor**: U-Net with 1D convolutions
+- **Electron Density**: CNN with adaptive pooling
+- **Hybrid**: Dual-branch network with feature fusion
+
+### Training
+- **Batch Size**: 32
+- **Learning Rate**: 1e-4
+- **Epochs**: 20-30
+- **Cross-Validation**: 5-fold
+- **Optimizer**: Adam
+
+### Data
+- **Resolution**: 2.0 Å
+- **Structure Factors**: Max 10,000
+- **Histogram Bins**: 100
+- **Normalization**: Min-max
 
 ## Results
-Models, CSV summaries and figures are written under `results/` as the scripts run. Existing files are preserved unless a script explicitly overwrites fold artifacts.
-=======
-# Crystall – Phase Prediction from Crystallographic Data
 
-This repository contains a small pipeline for building datasets from the Crystallography Open Database (COD) and training models to predict crystallographic phases from two complementary views: structure factor magnitudes (reciprocal space) and electron density histograms (real space). A hybrid model combines both.
+All results are saved in the `results/` directory:
 
-## Project layout
-Core scripts are numbered in execution order. The `crystallography_data` directory stores downloaded CIFs and a SQLite database. The `results` directory collects trained models, CSV summaries and plots.
+- **CSV Files**: Training results and summaries
+- **Plots**: Training curves and error distributions
+- **Models**: Trained model weights
 
-## Prerequisites
-Python 3.10+ is recommended. Install dependencies with `pip install -r requirements.txt`. CUDA is optional; the scripts will use GPU automatically if available.
+## Troubleshooting
 
-## Workflow
-1) Run `01_data_pipeline.py` to search COD for non‑centrosymmetric structures, download CIF files, extract structure factors and electron density histograms, and populate `crystallography_data/crystal_structures.db`.
+| Issue                | Solution                          |
+|----------------------|-----------------------------------|
+| Database not found   | Run `python 01_data_pipeline.py`  |
+| CUDA out of memory   | Reduce batch size or use CPU      |
+| Import errors        | Run `pip install -r requirements.txt` |
 
-2) Train the structure‑factor model with `02_structure_factor_model.py`. This script performs 5‑fold cross‑validation, saves fold models under `results/models/` and writes CSV summaries and loss/phase‑error plots under `results/csv/` and `results/plots/`.
+## Files
 
-3) Train the electron‑density model with `03_electron_density_model.py`. It predicts a phase statistic from density histograms and includes ablations (constant baseline and shuffled histograms). Outputs are saved under `results/` similarly.
+- `01_data_pipeline.py`: Data collection from COD database
+- `02_structure_factor_model.py`: Structure factor phase prediction
+- `03_electron_density_model.py`: Electron density phase prediction
+- `04_electron_density_knee_enhanced.py`: Enhanced electron density model
+- `05_hybrid_model.py`: Combined model approach
 
-4) Train the knee‑enhanced electron‑density variant with `04_electron_density_knee_enhanced.py`. A knee filter is applied to histograms using `kneed` to emphasize informative regions. The script repeats training and ablations and saves consolidated figures and tables.
+---
 
-5) Train the hybrid model with `05_hybrid_model.py`. It fuses features from structure factors and density histograms to predict the target phase statistic, with the same 5‑fold setup and outputs.
-
-## Data sources
-The pipeline queries the Crystallography Open Database (COD) and downloads CIF files via HTTPS. Respect COD usage policies.
-
-## Reproducibility notes
-K‑fold splits use a fixed random seed. Exact results may vary due to library versions, GPU nondeterminism and dataset updates from COD.
-
-## Results
-Models, CSV summaries and figures are written under `results/` as the scripts run. Existing files are preserved unless a script explicitly overwrites fold artifacts.
->>>>>>> 5cd99bd22ea908a01d0da1918237599125930117
+**Author**: Qiming
