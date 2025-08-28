@@ -1,0 +1,8 @@
+Metric,Value
+CNN Average Final Val Loss,102.95217742919922
+CNN Best Val Loss (across all folds),26.025543485369003
+Baseline Average Val Loss,101.58132305145264
+Shuffled Average Final Val Loss,98.53593759536744
+CNN vs Baseline Avg Improvement (%),-0.6151748615481092
+CNN vs Shuffled Avg Improvement (%),-1.0012303539511578
+Histogram Information Significance,Marginal

@@ -1,0 +1,5 @@
+Metric,Value
+Average Final Train Loss,10217.277292968749
+Average Final Val Loss,10622.21431361607
+Best Val Loss,10559.283621651786
+Average Phase Error (degrees),103.06176256452288

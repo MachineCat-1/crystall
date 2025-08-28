@@ -1,0 +1,15 @@
+Metric,Value
+Original CNN Average Final Val Loss,103.05423543112617
+Knee Filter CNN Average Final Val Loss,102.58605295589992
+Original CNN Best Val Loss (across all folds),27.370182854788645
+Knee Filter CNN Best Val Loss (across all folds),27.741751534598215
+Original Baseline Average Val Loss,101.31401820863996
+Knee Filter Baseline Average Val Loss,101.3140196800232
+Original Shuffled Average Final Val Loss,98.45404218946184
+Knee Filter Shuffled Average Final Val Loss,105.33335026332311
+Original CNN vs Baseline Avg Improvement (%),-1.2541607756763526
+Knee Filter CNN vs Baseline Avg Improvement (%),-2.4108593706694235
+Original CNN vs Shuffled Avg Improvement (%),-0.5800115152852261
+Knee Filter CNN vs Shuffled Avg Improvement (%),12.847994394674297
+Knee Filter vs Original Avg Improvement (%),-1.0516032142233864
+Knee Filter Enhancement Significance,Marginal
